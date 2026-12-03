@@ -2,27 +2,21 @@ name: Build KHAN OS 64-bit ISO
 
 on:
   workflow_dispatch:
-  push:
-    branches:
-      - main
-
-permissions:
-  contents: read
 
 jobs:
   build:
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
 
     steps:
-      - name: Download project
+      - name: Checkout
         uses: actions/checkout@v4
 
-      - name: Prepare Linux
+      - name: Install build tools
         run: |
           sudo apt-get update
           sudo apt-get install -y live-build debootstrap debian-archive-keyring xorriso squashfs-tools
 
-      - name: Configure KHAN OS
+      - name: Configure ISO
         run: |
           sudo lb config \
             --mode debian \
@@ -35,10 +29,10 @@ jobs:
       - name: Build ISO
         run: sudo lb build
 
-      - name: Upload KHAN OS ISO
+      - name: Upload ISO
         uses: actions/upload-artifact@v4
         with:
-          name: KHAN-OS-64bit-ISO
+          name: KHAN-OS-64bit
           path: "*.iso"
           if-no-files-found: error
           
