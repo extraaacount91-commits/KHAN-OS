@@ -6,6 +6,9 @@ on:
     branches:
       - main
 
+permissions:
+  contents: read
+
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -17,12 +20,7 @@ jobs:
       - name: Prepare Linux
         run: |
           sudo apt-get update
-          sudo apt-get install -y \
-  live-build \
-  debootstrap \
-  debian-archive-keyring \
-  xorriso \
-  squashfs-tools
+          sudo apt-get install -y live-build debootstrap debian-archive-keyring xorriso squashfs-tools
 
       - name: Configure KHAN OS
         run: |
@@ -43,3 +41,4 @@ jobs:
           name: KHAN-OS-64bit-ISO
           path: "*.iso"
           if-no-files-found: error
+          
